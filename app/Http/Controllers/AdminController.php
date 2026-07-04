@@ -1,9 +1,12 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Admin;
+use App\Models\Employee;
+
 class AdminController extends Controller
 {
     //
@@ -15,7 +18,7 @@ class AdminController extends Controller
 
         return view('adminLogin');
     }
-    
+
     public function registration()
     {
         if (Auth::check()) {
@@ -58,17 +61,21 @@ class AdminController extends Controller
     public function dashboardPage()
     {
         if (Auth::check()) {
-            return view('dashboard');
+            $departmentCounts = Employee::selectRaw('employee_department, COUNT(*) as total')
+                ->where('employee_status', 1)
+                ->groupBy('employee_department')
+                ->get();
+
+
+            return view('dashboard', ['departmentCounts' => $departmentCounts]);
         } else {
             return redirect()->route('login');
         }
     }
-    
+
     public function logout()
     {
         Auth::logout();
         return redirect()->route('login');
     }
-
 }
-    
