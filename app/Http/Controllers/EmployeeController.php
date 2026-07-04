@@ -42,5 +42,31 @@ class EmployeeController extends Controller
             return redirect()->route('login');
         }
     }
+
+    public function saveEmployee(Request $request)
+    {
+
+        if (Auth::check()) {
+            $data = $request->validate([
+                'employee_name' => 'required',
+                'employee_gender' => 'required',
+                'employee_dob' => 'required',
+                'employee_email' => 'required|email',
+                'employee_contact' => 'required',
+                'employee_address' => 'required',
+                'employee_department' => 'required',
+            ]);
+
+            $employee_data = Employee::create($data);
+
+            if ($employee_data) {
+                return redirect()->route('employeeList')->with('employee_message', 'Data has been inserted successfully.!');
+            } else {
+                return "Data not inserted something is wrong.!";
+            }
+        } else {
+            return redirect()->route('login');
+        }
+    }
     //
 }
