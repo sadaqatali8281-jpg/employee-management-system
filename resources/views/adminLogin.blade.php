@@ -9,7 +9,11 @@
             <div class="col-4 card m-auto p-2">
                 <h2>Login</h2>
                 <hr>
-                
+                @if(session()->has('admin_message'))
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">{{ session('admin_message') }}
+                </div>
+                @endif
+
                 <form action="{{ route('loginMatch') }}" method="post">
                     @csrf
                     <div class="mb-3">
