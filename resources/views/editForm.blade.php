@@ -32,17 +32,15 @@
                 <div class="form-group col-md-6">
                     <label for="employee_gender">Gender</label><br>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="employee_gender" id="employee_gender_male"
-                            value="Male" <?php if ($employee->employee_gender == "Male") {
-                                                echo "checked";
-                                            } ?>>
+                        <input class="form-check-input" type="radio" name="employee_gender" id="employee_gender_male" value="Male"
+                            {{ $employee->employee_gender == 'Male' ? 'checked' : '' }}>
                         <label class="form-check-label" for="employee_gender_male">Male</label>
                     </div>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="employee_gender" id="employee_gender_female"
-                            value="Female" <?php if ($employee->employee_gender == "Female") {
-                                                echo "checked";
-                                            } ?>>
+                        <input class="form-check-input" type="radio" name="employee_gender" id="employee_gender_female" value="Female"
+                            {{ $employee->employee_gender == 'Female' ? 'checked' : '' }}>
+
+
                         <label class="form-check-label" for="employee_gender_female">Female</label>
                     </div>
                     @if ($errors->has('employee_gender'))
@@ -69,24 +67,15 @@
                 </div>
                 <div class="form-group col-md-6">
                     <label for="employee_department">Department</label>
-                    <select class="form-control" name="employee_department" id="">
+                    <select class="form-control" name="employee_department" id="employee_department">
                         <option value="" hidden>Select Here</option>
-                        <option value="HR Department" <?php if ($employee->employee_department == "HR Department") {
-                                                            echo "selected";
-                                                        } ?>>HR Department</option>
-                        <option value="Finance" <?php if ($employee->employee_department == "Finance") {
-                                                    echo "selected";
-                                                } ?>>Finance</option>
-                        <option value="Sales" <?php if ($employee->employee_department == "Sales") {
-                                                    echo "selected";
-                                                } ?>>Sales</option>
-                        <option value="Marketing" <?php if ($employee->employee_department == "Marketing") {
-                                                        echo "selected";
-                                                    } ?>>Marketing</option>
-                        <option value="Operations" <?php if ($employee->employee_department == "Operations") {
-                                                        echo "selected";
-                                                    } ?>>Operations</option>
+                        <option value="HR Department" @selected($employee->employee_department == 'HR Department')>HR Department</option>
+                        <option value="Finance" @selected($employee->employee_department == 'Finance')>Finance</option>
+                        <option value="Sales" @selected($employee->employee_department == 'Sales')>Sales</option>
+                        <option value="Marketing" @selected($employee->employee_department == 'Marketing')>Marketing</option>
+                        <option value="Operations" @selected($employee->employee_department == 'Operations')>Operations</option>
                     </select>
+
                     @if ($errors->has('employee_department'))
                     <div class="form-text text-danger">{{ $errors->first('employee_department') }}</div>
                     @endif

@@ -104,7 +104,34 @@ class EmployeeController extends Controller
                 $employee_message = "Failed to update employee.";
             }
 
-            return redirect()->route('employeeList')->with('employee_message',$employee_message);
+            return redirect()->route('employeeList')->with('employee_message', $employee_message);
+        } else {
+            return redirect()->route('login');
+        }
+    }
+    public function deleteEmployee(Request $request, $id)
+    {
+        if (Auth::check()) {
+
+            $employee_delete = Employee::where('id', $id)->update([
+                'employee_status' => 0
+            ]);
+
+            $employee_message = '';
+
+            if ($employee_delete) {
+                $employee_message = 'Employee deleted successfully.!';
+            } else {
+                $employee_message = 'Employee deleted successfully.!';
+            }
+
+            // $employee_delete = Employee::findOrFail($request->employee_id)->update($data);
+            // if (DB::table('employee')->where('employee_id', $id)->delete()) {
+            //     $request->session()->flash('employee_message', 'Data has been deleted.');
+            // } else {
+            //     $request->session()->flash('employee_message', 'Data not deleted. Something is wrong with query.');
+            // }
+            return redirect()->route('employeeList')->with('employee_message', $employee_message);
         } else {
             return redirect()->route('login');
         }
