@@ -17,6 +17,7 @@ Route::get('addEmployee', [EmployeeController::class, 'addEmployee'])->name('add
 Route::post('saveEmployee', [EmployeeController::class, 'saveEmployee'])->name('saveEmployee');
 Route::get('/edit/{data}', [EmployeeController::class, 'editEmployee'])->name('editEmployee');
 Route::get('/delete/{data}', [EmployeeController::class, 'deleteEmployee'])->name('deleteEmployee');
+Route::post('updateEmployee', [EmployeeController::class, 'updateEmployee'])->name('updateEmployee');
 // Route::get('/', function () {
 //     return view('welcome');
 // });

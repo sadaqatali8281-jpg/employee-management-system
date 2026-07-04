@@ -68,5 +68,46 @@ class EmployeeController extends Controller
             return redirect()->route('login');
         }
     }
+
+    public function editEmployee($id)
+    {
+        if (Auth::check()) {
+            $employee_data = Employee::find($id);
+
+            return view('editForm', ['employee' => $employee_data]);
+        } else {
+            return redirect()->route('login');
+        }
+    }
+
+    public function updateEmployee(Request $request)
+    {
+
+        if (Auth::check()) {
+            $data = $request->validate([
+                'employee_name' => 'required',
+                'employee_dob' => 'required',
+                'employee_gender' => 'required',
+                'employee_email' => 'required|email',
+                'employee_contact' => 'required',
+                'employee_address' => 'required',
+                'employee_department' => 'required',
+            ]);
+
+            $employee_update = Employee::findOrFail($request->employee_id)->update($data);
+
+            $employee_message = "";
+
+            if ($employee_update) {
+                $employee_message = "Employee updated successfully.!";
+            } else {
+                $employee_message = "Failed to update employee.";
+            }
+
+            return redirect()->route('employeeList')->with('employee_message',$employee_message);
+        } else {
+            return redirect()->route('login');
+        }
+    }
     //
 }
