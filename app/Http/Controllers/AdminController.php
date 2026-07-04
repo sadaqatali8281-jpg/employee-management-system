@@ -55,9 +55,16 @@ class AdminController extends Controller
         }
     }
 
+
+
     public function dashboardPage()
     {
-        return "Welcome to Dashboard.!";
+        if (Auth::check()) {
+            return view('dashboard');
+        } else {
+            return redirect()->route('login');
+        }
     }
+
 }
     
