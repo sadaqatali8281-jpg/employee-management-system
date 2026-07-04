@@ -38,5 +38,26 @@ class AdminController extends Controller
             return redirect()->route('login')->with('admin_message', 'Mr ' . $request->name . ', your account has been created!');
         }
     }
+
+    public function login(Request $request)
+    {
+
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required'
+        ]);
+
+        if (Auth::attempt($credentials)) {
+            return redirect()->route('dashboard');
+        } else {
+
+            return redirect()->route('login')->with('admin_message', 'User email or Password wrong. please enter correct email and password.!');
+        }
+    }
+
+    public function dashboardPage()
+    {
+        return "Welcome to Dashboard.!";
+    }
 }
     
