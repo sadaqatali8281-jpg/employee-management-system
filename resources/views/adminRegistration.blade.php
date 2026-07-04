@@ -2,7 +2,7 @@
 <html lang="en">
 @include('head')
 
-<body style="background-color:aqua;">
+<body style="background-color:darkslategrey">
     <div class="container p-3">
         <div class="row">
             <div class="col-4 card m-auto p-2">

@@ -3,7 +3,7 @@
 
 @include('head')
 
-<body>
+<body style="background-color:darkslategrey">
     <div class="container p-5">
         <div class="row">
             <div class="col-4 card m-auto p-2">

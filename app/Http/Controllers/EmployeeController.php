@@ -24,7 +24,7 @@ class EmployeeController extends Controller
                 $search = $request->employee_search;
                 $employees->where('employee_name', 'like', "%{$search}%");
             }
-            $employee = $employees->latest('id')->paginate(25)->withQueryString();
+            $employee = $employees->latest('id')->paginate(10)->withQueryString();
 
 
 
