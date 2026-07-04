@@ -14,7 +14,36 @@
             </div>
             @endif
             <a class=" mb-2 btn btn-outline-primary" href="{{ route('addEmployee') }}">Add Employee</a>
-            
+            <form action="{{ route('employeeList') }}" method="get">
+                <div class="row mb-2">
+                    <div class="form-group col-md-3">
+                        <select class="form-control" name="employee_department" id="">
+                            <option value="" hidden>Select Department</option>
+                            <option value="HR Department">HR Department</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Sales">Sales</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Operations">Operations</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-3">
+                        <select class="form-control" name="employee_gender" id="">
+                            <option value="" hidden>Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-4">
+                        <input type="text" class="form-control" id="" name="employee_search" placeholder="Search...">
+                    </div>
+                    <div class="form-group align-center col-md-2">
+                        <button type="submit" class="btn btn-outline-primary">Search</button>
+                        @if(request()->hasAny(['employee_search','employee_gender','employee_department']))
+                        <a href="{{ route('employeeList') }}" class="btn btn-outline-secondary ml-2">Clear</a>
+                        @endif
+                    </div>
+                </div>
+            </form>
             <div class="table-responsive">
                 <table class="table table-bordered mt-1">
                     <thead class="table-success">
