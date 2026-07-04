@@ -13,6 +13,8 @@ Route::get('logout', [AdminController::class, 'logout'])->name('logout');
 
 
 Route::get('employeeList', [EmployeeController::class, 'index'])->name('employeeList');
+Route::get('addEmployee', [EmployeeController::class, 'addEmployee'])->name('addEmployee');
+Route::post('saveEmployee', [EmployeeController::class, 'saveEmployee'])->name('saveEmployee');
 // Route::get('/', function () {
 //     return view('welcome');
 // });

@@ -55,8 +55,6 @@ class AdminController extends Controller
         }
     }
 
-
-
     public function dashboardPage()
     {
         if (Auth::check()) {
@@ -65,7 +63,7 @@ class AdminController extends Controller
             return redirect()->route('login');
         }
     }
-
+    
     public function logout()
     {
         Auth::logout();
