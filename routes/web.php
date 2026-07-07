@@ -1,4 +1,5 @@
 <?php
+
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\EmployeeController;
 
@@ -18,6 +19,11 @@ Route::post('saveEmployee', [EmployeeController::class, 'saveEmployee'])->name('
 Route::get('/edit/{data}', [EmployeeController::class, 'editEmployee'])->name('editEmployee');
 Route::get('/delete/{data}', [EmployeeController::class, 'deleteEmployee'])->name('deleteEmployee');
 Route::post('updateEmployee', [EmployeeController::class, 'updateEmployee'])->name('updateEmployee');
+
+Route::get('departments', [AdminController::class, 'departments'])->name('departments');
+Route::post('saveDepartment', [AdminController::class, 'saveDepartment'])->name('saveDepartment');
+Route::post('updateDepartment', [AdminController::class, 'updateDepartment'])->name('updateDepartment');
+Route::get('/deleteDepartment/{data}', [AdminController::class, 'deleteDepartment'])->name('deleteDepartment');
 // Route::get('/', function () {
 //     return view('welcome');
 // });
